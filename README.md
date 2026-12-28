@@ -5,6 +5,8 @@ Site do SeniorLink para apresentação do produto.
 - `index.html`: textos e seções
 - `estilo.css`: cores, tipos e layout
 - `site.js`: abas, menu e demonstração da troca de turno
+- `animacoes.js`: animações; o site funciona inteiro sem este arquivo
+- `bibliotecas/`: GSAP 3.13 (gsap.com/standard-license)
 - `fontes/`: Figtree e Atkinson Hyperlegible, com as licenças
 - `img/`: imagens e a capa que aparece ao compartilhar o link
 

@@ -9,6 +9,7 @@ function abrir(aba) {
     a.tabIndex = ativa ? 0 : -1;
     $(a.getAttribute('aria-controls')).hidden = !ativa;
   });
+  document.dispatchEvent(new CustomEvent('aba', { detail: aba }));
 }
 abas.forEach((a, i) => {
   a.onclick = () => abrir(a);
@@ -42,5 +43,5 @@ $('passar').onclick = () => {
   };
   $('lista').prepend(nota);
   while ($('lista').children.length > 2) $('lista').lastChild.remove();
-  nota.scrollIntoView({ block: 'nearest' });
+  document.dispatchEvent(new CustomEvent('passou', { detail: nota }));
 };
