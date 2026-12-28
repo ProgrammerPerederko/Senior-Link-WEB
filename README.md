@@ -2,7 +2,10 @@
 
 Site do SeniorLink para apresentação do produto.
 
-- `index.html`: a página inteira (texto, estilo e demonstração da troca de turno)
+- `index.html`: textos e seções
+- `estilo.css`: cores, tipos e layout
+- `site.js`: abas, menu e demonstração da troca de turno
+- `fontes/`: Figtree e Atkinson Hyperlegible, com as licenças
 - `img/`: imagens e a capa que aparece ao compartilhar o link
 
 Para ver no computador, abra o `index.html` no navegador. A publicação é feita pelo GitHub Pages, a partir da branch `main`.
