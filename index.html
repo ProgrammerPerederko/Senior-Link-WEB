@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeniorLink para cuidadores</title>
+<meta name="description" content="Aplicativo Android para passar o turno entre cuidadores de idosos e manter a família informada.">
+<meta name="claude:search" content="Página de apresentação do SeniorLink, aplicativo Android para cuidadores de idosos, agências e famílias. Mostra a passagem de turno em dois celulares de exemplo que funcionam, as funções do app, a privacidade e o contato. Visual azul-marinho e verde. Site do produto, landing page.">
+<meta property="og:title" content="SeniorLink: a troca de turno sem perder informação">
+<meta property="og:description" content="O cuidador conta como foi o dia, quem chega confirma e a família acompanha.">
+<meta property="og:image" content="https://programmerperederko.github.io/Senior-Link-WEB/img/capa.png">
+<meta property="og:url" content="https://programmerperederko.github.io/Senior-Link-WEB/">
+<link rel="icon" href="img/simbolo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071f30);--ink:light-dark(#173b4d,#dcebf0);--tit:light-dark(#073b5c,#fff);--menta:light-dark(#e1f2ef,#0c3140);--verde:light-dark(#00766c,#6fd6c6);--linha:light-dark(#cfdedf,#27495b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--tit);line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}p{margin:0}img{max-width:100%;display:block}a{color:var(--verde)}
+.band{padding:clamp(48px,7vw,92px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border-radius:14px;background:#00766c;color:#fff;font-family:inherit;font-size:18px;line-height:1.2;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;align-items:center;gap:28px;padding:12px max(5vw,18px);max-width:1289px;margin:auto}
+nav b{display:flex;align-items:center;gap:10px;color:var(--tit);font-size:23px;margin-right:auto}nav img{width:44px}nav a{color:var(--ink);text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.hero{background:#073b5c;color:#dcebf0}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,70px);align-items:center}
+.hero h1{color:#fff;font-size:clamp(36px,4.6vw,56px)}.hero p{font-size:20px;margin:20px 0 28px}.hero small{display:block;margin-top:16px;font-size:16px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.demo figure{margin:0}.demo figcaption{color:#fff;font-weight:700;text-align:center;margin-bottom:10px;font-size:17px}
+.fone{background:#f6faf9;color:#173b4d;border:9px solid #04202f;border-radius:36px;padding:20px 15px;min-height:500px;font-size:16px;line-height:1.4;box-shadow:0 18px 0 -6px #052c45;color-scheme:light}
+.fone h3{color:#073b5c;font-size:23px;margin-bottom:4px}.fone label,.fone strong{display:block;color:#073b5c;font-weight:700;margin:16px 0 6px}
+.op{display:grid;gap:8px}.op button{min-height:46px;border-radius:12px;border:2px solid #7d949d;background:#fff;color:#173b4d;font-family:inherit;font-size:16px;line-height:1.2;font-weight:700;cursor:pointer}.op [aria-pressed=true]{background:#073b5c;border-color:#073b5c;color:#fff}
+textarea{width:100%;height:104px;border:2px solid #7d949d;border-radius:12px;background:#fff;color:#173b4d;font-family:inherit;font-size:16px;line-height:1.4;padding:10px;resize:none}
+.fone .bt{width:100%;font-size:17px;min-height:52px;padding:8px;margin-top:12px}
+.nota{background:#fff;border:1px solid #cfdedf;border-radius:16px;padding:14px;margin-top:12px;overflow-wrap:anywhere}.nota em{display:block;font-style:normal;color:#47626f}.nota b{display:block;font-size:19px;color:#00766c}.nota b.at{color:#8a4b00}.nota i{display:block;font-style:normal;font-weight:700;color:#00766c;margin-top:8px}
+@media(max-width:1000px){.hero .in{grid-template-columns:minmax(0,1fr)}.demo{max-width:680px}}
+@media(max-width:700px){nav a{display:none}}
+@media(max-width:560px){.demo{grid-template-columns:minmax(0,1fr);max-width:350px;margin:auto;width:100%}.fone{min-height:0}.hero .bt.z{width:100%}}
+</style>
+<nav aria-label="Principal"><b><img src="img/simbolo.png" alt="">SeniorLink</b><a href="#funcoes">O que faz</a><a href="#quem">Para quem</a><a href="#privacidade">Privacidade</a><a href="#contato">Contato</a></nav>
+<main>
+<header class="hero band"><div class="in">
+<div><h1>A troca de turno sem perder informação</h1>
+<p>No SeniorLink, o cuidador conta como foi o dia, quem chega confirma que leu e a família acompanha. Tudo em um aplicativo só.</p>
+<a class="bt z" href="https://wa.me/5511951069213?text=Oi%2C%20Daniel!%20Vi%20a%20p%C3%A1gina%20do%20SeniorLink%20e%20quero%20conhecer.">Conhecer em 10 minutos</a>
+<small>Para celulares Android. O aplicativo está em fase de teste.</small></div>
+<div><div class="demo">
+<figure><figcaption>Celular de quem sai</figcaption><div class="fone">
+<h3>Passar o turno</h3><p style="font-size:16px;margin:0">Conte para quem vai cuidar de Helena agora.</p>
+<strong>Como foi?</strong><div class="op" id="op"><button aria-pressed="false">Tudo tranquilo</button><button aria-pressed="true">Precisa de atenção</button></div>
+<label for="texto">O que a próxima pessoa precisa saber?</label><textarea id="texto" maxlength="160">Almoçou pouco e reclamou de dor no joelho.</textarea>
+<button class="bt" id="passar">Passar o turno</button></div></figure>
+<figure><figcaption>Celular de quem chega</figcaption><div class="fone"><h3>Últimas passagens</h3><div id="lista" aria-live="polite">
+<div class="nota"><em>Marta, ontem às 18:00</em><b>Tudo tranquilo</b>Caminhou no quintal de manhã.<em>Lembretes: 5 de 5 feitos.</em><i>Recebido por Paulo</i></div></div></div></figure>
+</div><small style="text-align:center">Pode testar: toque em “Passar o turno”. Nomes e dados de exemplo.</small></div>
+</div></header>
+
+<style>
+.fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,90px)}.fun>div>p{margin-top:16px}
+.sem{margin-top:28px;background:var(--menta);border-radius:20px;padding:20px}.sem div{display:grid;grid-template-columns:42px 1fr;align-items:center;margin-top:8px;font-size:16px}.sem span{display:flex;gap:3px}.sem u{text-decoration:none;color:#fff;background:#00766c;border-radius:7px;padding:4px 8px;font-size:15px;overflow:hidden}.sem u+u{background:#073b5c}
+dl{margin:0}dl div{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:18px 0;border-bottom:1px solid var(--linha)}dl div:first-child{padding-top:0}dl div:last-child{border:0}dt{font-weight:700;font-size:21px;color:var(--tit);line-height:1.3}dd{margin:4px 0 0;grid-column:2}dl svg{grid-row:1/3;width:32px;height:32px;fill:none;stroke:var(--verde);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.fun{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="funcoes"><div class="in fun">
+<div><h2>O dia inteiro do idoso em um lugar</h2><p>Hoje isso costuma ficar espalhado em caderno, grupo de WhatsApp e memória.</p>
+<div class="sem"><h3>Escala da semana</h3><div id="sem"></div><p style="font-size:15px;margin-top:12px">Exemplo de escala com dois cuidadores.</p></div></div>
+<dl id="lista-f"></dl></div></section>
+
+<style>
+.quem{background:var(--menta)}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}.tres img{height:112px;margin-bottom:18px}.tres p{margin-top:8px}
+@media(max-width:700px){.tres{grid-template-columns:minmax(0,1fr)}.tres article{display:grid;grid-template-columns:84px 1fr;column-gap:18px}.tres img{height:auto;width:84px;grid-row:1/3}}
+</style>
+<section class="band quem" id="quem"><div class="in"><h2>Cada pessoa vê o que precisa</h2><div class="tres">
+<article><img src="img/cuidador.png" alt=""><h3>Cuidador</h3><p>Vê a escala, os lembretes e a passagem anterior. Ao sair, conta como foi em poucos toques.</p></article>
+<article><img src="img/familia.png" alt=""><h3>Família</h3><p>Monta a escala, acompanha as passagens e decide quem tem acesso.</p></article>
+<article><img src="img/idoso.png" alt=""><h3>Idoso</h3><p>Usa telas simples, com letras grandes. Entra com um código, sem e-mail e sem senha.</p></article>
+</div></div></section>
+
+<style>
+.priv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px);align-items:center}.priv ul{margin:22px 0 0;padding:0;list-style:none}.priv li{padding:12px 0 12px 32px;position:relative}.priv li::before{content:"";position:absolute;left:3px;top:18px;width:8px;height:14px;border:solid var(--verde);border-width:0 3px 3px 0;transform:rotate(42deg)}
+@media(max-width:820px){.priv .in{grid-template-columns:minmax(0,1fr)}.priv img{max-width:320px;margin:auto}}
+</style>
+<section class="band priv" id="privacidade"><div class="in"><img src="img/cuidado.webp" alt="Ilustração de uma senhora sorrindo ao lado de um rapaz que segura a mão dela">
+<div><h2>O idoso autoriza antes</h2><ul>
+<li>Ficha de saúde, documentos e localização do dia a dia só são liberados depois do aceite do idoso ou de quem o representa legalmente.</li>
+<li>Só entra quem recebeu um código, e o responsável pode remover pessoas quando quiser.</li>
+<li>O aceite pode ser retirado, e a conta pode ser excluída pelo próprio aplicativo.</li>
+<li>Os dados não são vendidos e não há anúncios.</li></ul></div></div></section>
+
+<style>
+.fim{background:#00766c;color:#fff}.fim h2,.fim h3{color:#fff}.fim .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}.fim p{margin:16px 0 26px}.fim .bt{background:#fff;color:#073b5c}.fim .pl{background:#073b5c;border-radius:22px;padding:28px}.pl strong{display:block;font-size:40px;line-height:1.1;margin:10px 0}.pl p{margin:0 0 14px}.pl p:last-child{margin:0}
+footer{background:#073b5c;color:#dcebf0;padding:28px max(5vw,18px);font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:820px){.fim .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fim" id="contato"><div class="in"><div><h2>Veja funcionando antes de decidir</h2>
+<p>Sou o Daniel, criei o SeniorLink e estou ouvindo agências e cuidadores para melhorar o aplicativo. Em uma conversa de 10 minutos por vídeo, mostro uma troca de turno do começo ao fim.</p>
+<a class="bt" href="https://wa.me/5511951069213?text=Oi%2C%20Daniel!%20Vi%20a%20p%C3%A1gina%20do%20SeniorLink%20e%20quero%20conhecer.">Chamar no WhatsApp</a><p style="margin:14px 0 0">(11) 95106-9213</p></div>
+<div class="pl"><h3>Para famílias</h3><strong>30 dias grátis</strong><p>Depois, o plano Pro custa R$ 19,90 por mês, com até 2 cuidadores e 2 idosos.</p><p>É agência? Conte como vocês trabalham e conversamos sobre a sua equipe.</p></div></div></section>
+</main>
+<footer><div class="in"><span>SeniorLink, São Paulo</span><span>Não é serviço médico nem de emergência. Em risco de vida, ligue 192.</span></div></footer>
+<script>{
+const I={turno:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',ficha:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',sino:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',doc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',ajuda:'<path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2zM21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.93 4.93l.7.7M12 12v6"/>'};
+const F=[['turno','Passagem de turno','Como foi o dia, o que pede atenção e quem confirmou que leu.'],['sino','Lembretes com alarme','Remédios e compromissos, com registro do que foi feito.'],['ficha','Ficha de saúde','Alergias, remédios, condições e contatos à mão quando alguém precisar.'],['doc','Documentos e exames','Fotos e PDFs guardados junto do cadastro do idoso.'],['ajuda','Pedido de ajuda','O idoso toca no botão e quem acompanha recebe o aviso com a localização.']];
+const $=i=>document.getElementById(i);
+$('lista-f').innerHTML=F.map(f=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${I[f[0]]}</svg><dt>${f[1]}</dt><dd>${f[2]}</dd></div>`).join('');
+$('sem').style.display='block';
+$('sem').innerHTML=['Seg','Ter','Qua','Qui','Sex'].map((d,i)=>`<div>${d}<span><u style="flex:${i%2?7:5}">Marta</u><u style="flex:${i%2?5:7}">Paulo</u></span></div>`).join('');
+const ops=[...$('op').children];
+ops.forEach(b=>b.onclick=()=>ops.forEach(o=>o.setAttribute('aria-pressed',o===b)));
+$('passar').onclick=()=>{
+ const at=ops[1].getAttribute('aria-pressed')==='true',n=document.createElement('div'),h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ n.className='nota';n.innerHTML=`<em>Marta, hoje às ${h}</em><b class="${at?'at':''}">${at?'Precisa de atenção':'Tudo tranquilo'}</b><span></span><em>Lembretes: 4 de 5 feitos.</em><button class="bt">Recebi</button>`;
+ n.querySelector('span').textContent=$('texto').value.trim();
+ n.querySelector('button').onclick=e=>{const i=document.createElement('i');i.textContent='Recebido por Paulo';e.target.replaceWith(i)};
+ $('lista').prepend(n);while($('lista').children.length>2)$('lista').lastChild.remove();
+ n.scrollIntoView({block:'nearest'});
+};
+}</script>
+</body>
+</html>
