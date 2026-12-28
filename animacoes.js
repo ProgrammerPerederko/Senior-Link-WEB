@@ -32,7 +32,11 @@
       .to(carta, { opacity: 0, duration: .16 }, 1.1);
   }
 
+  /** Divide o título em linhas e divide de novo se a largura da tela mudar. */
+  const linhas = (alvo, animar) => SplitText.create(alvo, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: t => animar(t.lines) });
+
   function iniciar() {
+    const palavras = new SplitText('.frase p', { type: 'words' });
     mm.add({
       anima: '(prefers-reduced-motion: no-preference)',
       largo: '(min-width: 801px)',
@@ -49,11 +53,10 @@
 
       /* Abertura */
       const cena = um('.cena');
-      const titulo = new SplitText('.abre h1', { type: 'lines', mask: 'lines' });
+      linhas('.abre h1', l => gsap.from(l, { yPercent: 115, rotation: 3, duration: 1.3, stagger: .13, ease: 'expo.out' }));
       gsap.timeline({ defaults: { ease: 'expo.out' } })
-        .from(titulo.lines, { yPercent: 115, rotation: 3, duration: 1.3, stagger: .13 })
         .from('.abre .sub', { y: 28, opacity: 0, duration: .9 }, .45)
-        .from('.acoes .bt', { y: 24, opacity: 0, duration: .8, stagger: .1, clearProps: 'all' }, .6)
+        .from('.acoes', { y: 24, opacity: 0, duration: .8 }, .6)
         .from('.palco > svg', { scale: .2, opacity: 0, transformOrigin: '50% 100%', duration: 1.6 }, .25)
         .from('.cena .tel', { y: 520, duration: 1.5, stagger: { each: .12, from: 'end' } }, .4);
       gsap.set(cena, { transformPerspective: 1500 });
@@ -86,7 +89,6 @@
 
       /* Três papéis viram um lugar só */
       const frase = um('.frase');
-      const palavras = new SplitText('.frase p', { type: 'words' });
       if (alto) {
         frase.classList.add('preso');
         limpar.push(() => frase.classList.remove('preso'));
@@ -104,8 +106,7 @@
 
       /* Títulos das seções */
       todos('.sec h2').filter(h => !h.closest('.cta')).forEach(h => {
-        const t = new SplitText(h, { type: 'lines', mask: 'lines' });
-        gsap.from(t.lines, { yPercent: 110, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
+        linhas(h, l => gsap.from(l, { yPercent: 110, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%', once: true } }));
       });
 
       /* Produto: a marca desliza entre as abas e a tela se monta */
@@ -115,11 +116,14 @@
       abas.classList.add('com');
       const mover = (aba, ja) => gsap.to(pilula, { x: aba.offsetLeft, width: aba.offsetWidth, duration: ja ? 0 : .6, ease: 'expo.out' });
       const ativa = () => um('[role=tab][aria-selected=true]');
-      const montar = painel => gsap.timeline({ defaults: { ease: 'expo.out' } })
+      const montar = painel => {
+        const linha = gsap.timeline({ defaults: { ease: 'expo.out' } })
         .fromTo(todos('.tel', painel), { y: 240, rotation: i => 9 - i * 5 }, { y: 0, rotation: 0, duration: 1.1, stagger: .12 }, 0)
         .fromTo(todos('.t > h3, .t > p, .t li', painel), { x: -44, opacity: 0 }, { x: 0, opacity: 1, duration: .8, stagger: .06 }, .05)
-        .fromTo(todos('.vis > :not(.hora)', painel), { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .05, clearProps: 'transform,opacity' }, .3)
-        .fromTo(todos('.barra i', painel), { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 1.1 }, .5);
+        .fromTo(todos('.vis > :not(.hora)', painel), { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .05, clearProps: 'transform,opacity' }, .3);
+        const barras = todos('.barra i', painel); // nem toda aba tem barra de progresso
+        if (barras.length) linha.fromTo(barras, { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 1.1, ease: 'expo.out' }, .5);
+      };
       mover(ativa(), true);
       ouvir(window, 'resize', () => mover(ativa(), true));
       ouvir(document, 'aba', e => {
@@ -187,7 +191,10 @@
     ScrollTrigger.refresh();
   }
 
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  const fontes = document.fonts
+    ? Promise.all(['700 20px Figtree', '400 16px Atkinson', '700 16px Atkinson'].map(f => document.fonts.load(f))).catch(() => {}).then(() => document.fonts.ready)
+    : Promise.resolve();
+  fontes.then(() => {
     try { iniciar(); } catch (erro) {
       // Se uma animação quebrar, o site volta ao estado parado e completo.
       console.error(erro);
