@@ -164,8 +164,8 @@
       /* Planos */
       gsap.from('.planos article', { y: 130, opacity: 0, duration: 1.2, stagger: .13, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.planos', start: 'top 82%', once: true } });
       const valor = { v: 0 }, preco = um('#preco');
-      gsap.to(valor, { v: 19.9, duration: 1.5, ease: 'power3.out', scrollTrigger: { trigger: preco, start: 'top 85%', once: true }, onUpdate: () => { preco.textContent = 'R$ ' + valor.v.toFixed(2).replace('.', ','); } });
-      limpar.push(() => { preco.textContent = 'R$ 19,90'; });
+      gsap.to(valor, { v: 34.9, duration: 1.5, ease: 'power3.out', scrollTrigger: { trigger: preco, start: 'top 85%', once: true }, onUpdate: () => { preco.textContent = 'R$ ' + valor.v.toFixed(2).replace('.', ','); } });
+      limpar.push(() => { preco.textContent = 'R$ 34,90'; });
       gsap.from('.faq details', { y: 34, opacity: 0, duration: .8, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: '.faq details', start: 'top 86%', once: true } });
       let espera;
       todos('.faq details').forEach(d => ouvir(d, 'toggle', () => { clearTimeout(espera); espera = setTimeout(() => ScrollTrigger.refresh(), 520); }));
